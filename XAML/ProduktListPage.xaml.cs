@@ -14,16 +14,37 @@ public partial class ProduktListPage : ContentPage
 	{
 		InitializeComponent();
         ProductCollectionView.ItemsSource = _produkty;
+        RefreshCounter();
+    }
+
+    private void ProductSelected(object sender, SelectionChangedEventArgs e)
+    {
+        //if (e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
+        //{
+        //    await DisplayAlertAsync("Wybrano",
+        //                            $"Wybrano produkt: {selectedProduct.Nazwa}",
+        //                            "OK");
+        //}
+
+        if (e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
+        {
+            SelectProductLabel.Text = $"Wybrano produkt: {selectedProduct.Nazwa}";
+        }
+        else
+        {
+            SelectProductLabel.Text = "Wybrano produkt: Brak";
+        }
+    }
+
+    private void RefreshCounter()
+    {
         ProductCountLabel.Text = $"Produktów: {_produkty.Count}";
     }
 
-    private async void ProductSelected(object sender, SelectionChangedEventArgs e)
+    private void AddProdukt(object sender, EventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
-        {
-            await DisplayAlertAsync("Wybrano",
-                                    $"Wybrano produkt: {selectedProduct.Nazwa}",
-                                    "OK");
-        }
+        int licznik = _produkty.Count + 1;
+        _produkty.Add(new Produkt($"Nowy produk: {licznik}", 0, "Kategoria", 0));
+        RefreshCounter();
     }
 }
