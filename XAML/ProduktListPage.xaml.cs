@@ -1,8 +1,10 @@
+using System.Collections.ObjectModel;
+
 namespace XAML;
 
 public partial class ProduktListPage : ContentPage
 {
-	private List<Produkt> _produkty = new List<Produkt>
+	private ObservableCollection<Produkt> _produkty = new ObservableCollection<Produkt>
 	{
         new Produkt("Procesor AMD Ryzen 5", 899, "Procesory", 4),
         new Produkt("Karta graficzna RTX 4060", 1649, "Karty graficzne", 0),
@@ -46,5 +48,18 @@ public partial class ProduktListPage : ContentPage
         int licznik = _produkty.Count + 1;
         _produkty.Add(new Produkt($"Nowy produk: {licznik}", 0, "Kategoria", 0));
         RefreshCounter();
+    }
+
+    private void DeleteProdukt(object sender, EventArgs e)
+    {
+        if (ProductCollectionView.SelectedItem is Produkt selectedProduct)
+        {
+            _produkty.Remove(selectedProduct);
+            RefreshCounter();
+        }
+        else
+        {
+            DisplayAlert("Usun", "Najpierw wybierz produkt z listyy", "Ok");
+        }
     }
 }
