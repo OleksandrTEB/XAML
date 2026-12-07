@@ -6,10 +6,10 @@ public partial class ProduktListPage : ContentPage
 {
 	private ObservableCollection<Produkt> _produkty = new ObservableCollection<Produkt>
 	{
-        new Produkt("Procesor AMD Ryzen 5", 899, "Procesory", 4),
-        new Produkt("Karta graficzna RTX 4060", 1649, "Karty graficzne", 0),
+        new Produkt("Procesor Intel i3 8100", 899, "Procesory", 4),
+        new Produkt("Karta graficzna GTX 1660TI", 1649, "Karty graficzne", 0),
         new Produkt("Pamięć RAM 16 GB", 229, "Pamięci RAM", 12),
-        new Produkt("Dysk SSD 1 TB", 349, "Dyski SSD", 7)
+        new Produkt("Dysk SSD 512 GB", 349, "Dysk SSD", 7)
     };
 
 	public ProduktListPage()
