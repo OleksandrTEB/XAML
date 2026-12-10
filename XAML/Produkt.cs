@@ -1,11 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 //to trzeba dostosowac do napespace projektu, w którym będziecie tworzyć klasę Produkt
 namespace XAML
 {
-    internal class Produkt
+    internal class Produkt : INotifyPropertyChanged
     {
+        public event ProgressChangedEventHandler? ProgressChanged;
+
+        public void OnPropertyChanged(string propertyName)
+        {
+            ProgressChanged?.Invoke(this, new ProgressChangedEventArgs(propertyName));
+        }
+
         private string _nazwa;
         public string Nazwa
         {
@@ -39,6 +47,7 @@ namespace XAML
                 else //w innym przypadku ustawiamy wartość prywatnego pola _cena na wartość podaną przez użytkownika
                 {
                     _cena = value;
+                    OnPropertyChanged(nameof(Cena));
                 }
             }
         }
