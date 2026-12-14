@@ -9,6 +9,6 @@
     <ShellContent
         Title="Katalog Mobilny"
         ContentTemplate="{DataTemplate local:ProduktListPage}"
-        Route="MainPage" />
+        Route="ListaProduktuw" />
 
 </Shell>

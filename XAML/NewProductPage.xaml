@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="XAML.NewProductPage"
-             Title="NewProductPage">
+             Title="Nowy Produkt">
     <Grid Padding="20" RowSpacing="8" ColumnSpacing="8">
         <!-- Definicja wierszy sietki grid -->
         <Grid.RowDefinitions>
@@ -13,6 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
@@ -130,8 +131,16 @@
             HeightRequest="55"
             Clicked="Reset" />
 
-        <Label Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" x:Name="EtykietaWyniku" />
-        <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" x:Name="NowaEtykietaWyniku" />
+        <Button
+            Grid.Row="7"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Text="Wróć"
+            VerticalOptions="End"
+            HeightRequest="55"/>
+
+        <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" x:Name="EtykietaWyniku" />
+        <Label Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" x:Name="NowaEtykietaWyniku" />
     </Grid>
 
 

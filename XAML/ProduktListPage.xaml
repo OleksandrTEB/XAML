@@ -3,6 +3,9 @@
              xmlns:local="clr-namespace:XAML"
              x:Class="XAML.ProduktListPage"
              Title="ProduktListPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nowy" Clicked="NewProduct" />
+    </ContentPage.ToolbarItems>
 
     <Grid RowSpacing="8" Padding="16">
         <Grid.RowDefinitions>
